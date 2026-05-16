@@ -18,6 +18,7 @@ class MiApp extends StatelessWidget {
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: const Color(0xFF0F0F0F),
+        fontFamily: "Roboto",
       ),
 
       home: const Inicio(),
@@ -58,20 +59,22 @@ class _InicioState extends State<Inicio> {
       setState(() {
         imagenLocal = bytes;
 
-        historialLocal.add(bytes);
+        historialLocal.insert(0, bytes);
       });
     }
   }
 
   void buscarImagen() {
-    if (buscador.text.isEmpty) {
+    if (buscador.text.trim().isEmpty) {
       return;
     }
 
-    setState(() {
-      imagenInternet = "https://loremflickr.com/900/900/${buscador.text}";
+    final nuevaImagen = "https://loremflickr.com/900/900/${buscador.text}";
 
-      historialOnline.add(imagenInternet);
+    setState(() {
+      imagenInternet = nuevaImagen;
+
+      historialOnline.insert(0, nuevaImagen);
     });
   }
 
@@ -91,7 +94,7 @@ class _InicioState extends State<Inicio> {
         imagenInternet = "https://loremflickr.com/900/900/cyberpunk";
       }
 
-      historialOnline.add(imagenInternet);
+      historialOnline.insert(0, imagenInternet);
     });
   }
 
@@ -105,7 +108,7 @@ class _InicioState extends State<Inicio> {
 
         title: const Text(
           "VisionFlow",
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
         ),
       ),
 
@@ -118,27 +121,36 @@ class _InicioState extends State<Inicio> {
           children: [
             const Text(
               "Descubre",
-              style: TextStyle(fontSize: 35, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 38, fontWeight: FontWeight.bold),
             ),
 
-            const SizedBox(height: 5),
+            const SizedBox(height: 8),
 
             const Text(
               "Busca imágenes modernas online",
-              style: TextStyle(color: Colors.white70, fontSize: 15),
+              style: TextStyle(color: Colors.white70, fontSize: 16),
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: 30),
 
             Container(
               decoration: BoxDecoration(
                 color: const Color(0xFF1E1E1E),
 
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(22),
+
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.3),
+                    blurRadius: 10,
+                  ),
+                ],
               ),
 
               child: TextField(
                 controller: buscador,
+
+                style: const TextStyle(color: Colors.white),
 
                 decoration: InputDecoration(
                   border: InputBorder.none,
@@ -164,35 +176,93 @@ class _InicioState extends State<Inicio> {
               ),
             ),
 
-            const SizedBox(height: 30),
+            const SizedBox(height: 35),
 
-            ClipRRect(
-              borderRadius: BorderRadius.circular(30),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 400),
 
-              child: Container(
-                width: double.infinity,
-                height: 420,
+              width: double.infinity,
+              height: 420,
+
+              decoration: BoxDecoration(
                 color: Colors.black,
+
+                borderRadius: BorderRadius.circular(30),
+
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.pinkAccent.withOpacity(0.25),
+
+                    blurRadius: 25,
+                    spreadRadius: 2,
+                  ),
+                ],
+              ),
+
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(30),
 
                 child: Image.network(
                   imagenInternet,
 
                   fit: tipoFit,
 
+                  filterQuality: FilterQuality.high,
+
                   loadingBuilder: (context, child, loadingProgress) {
                     if (loadingProgress == null) {
                       return child;
                     }
 
-                    return const Center(child: CircularProgressIndicator());
+                    return Container(
+                      color: Colors.black,
+
+                      child: const Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+
+                          children: [
+                            CircularProgressIndicator(color: Colors.pinkAccent),
+
+                            SizedBox(height: 20),
+
+                            Text(
+                              "Cargando imagen...",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
                   },
 
                   errorBuilder: (context, error, stackTrace) {
                     return const Center(
-                      child: Text(
-                        "Imagen no encontrada",
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
 
-                        style: TextStyle(color: Colors.white, fontSize: 20),
+                        children: [
+                          Icon(
+                            Icons.broken_image,
+                            size: 70,
+                            color: Colors.white54,
+                          ),
+
+                          SizedBox(height: 15),
+
+                          Text(
+                            "Imagen no encontrada",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
                       ),
                     );
                   },
@@ -200,14 +270,14 @@ class _InicioState extends State<Inicio> {
               ),
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: 35),
 
             const Text(
               "Controles BoxFit",
-              style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
 
-            const SizedBox(height: 15),
+            const SizedBox(height: 18),
 
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -229,7 +299,7 @@ class _InicioState extends State<Inicio> {
               ),
             ),
 
-            const SizedBox(height: 35),
+            const SizedBox(height: 40),
 
             Container(
               width: double.infinity,
@@ -263,7 +333,7 @@ class _InicioState extends State<Inicio> {
               ),
             ),
 
-            const SizedBox(height: 35),
+            const SizedBox(height: 25),
 
             Container(
               width: double.infinity,
@@ -297,7 +367,7 @@ class _InicioState extends State<Inicio> {
               ),
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: 30),
 
             if (imagenLocal != null)
               ClipRRect(
@@ -306,7 +376,20 @@ class _InicioState extends State<Inicio> {
                 child: Container(
                   width: double.infinity,
                   height: 350,
-                  color: Colors.black,
+
+                  decoration: BoxDecoration(
+                    color: Colors.black,
+
+                    borderRadius: BorderRadius.circular(30),
+
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.blueAccent.withOpacity(0.2),
+
+                        blurRadius: 20,
+                      ),
+                    ],
+                  ),
 
                   child: Image.memory(imagenLocal!, fit: tipoFit),
                 ),
@@ -316,13 +399,13 @@ class _InicioState extends State<Inicio> {
 
             const Text(
               "Historial Online",
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
             ),
 
-            const SizedBox(height: 15),
+            const SizedBox(height: 18),
 
             SizedBox(
-              height: 120,
+              height: 130,
 
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
@@ -340,17 +423,26 @@ class _InicioState extends State<Inicio> {
                     child: Container(
                       margin: const EdgeInsets.only(right: 15),
 
-                      width: 120,
+                      width: 130,
 
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(22),
+
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.4),
+
+                            blurRadius: 10,
+                          ),
+                        ],
                       ),
 
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(22),
 
                         child: Image.network(
                           historialOnline[index],
+
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -360,17 +452,17 @@ class _InicioState extends State<Inicio> {
               ),
             ),
 
-            const SizedBox(height: 35),
+            const SizedBox(height: 40),
 
             const Text(
               "Historial Local",
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
             ),
 
-            const SizedBox(height: 15),
+            const SizedBox(height: 18),
 
             SizedBox(
-              height: 120,
+              height: 130,
 
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
@@ -388,17 +480,26 @@ class _InicioState extends State<Inicio> {
                     child: Container(
                       margin: const EdgeInsets.only(right: 15),
 
-                      width: 120,
+                      width: 130,
 
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(22),
+
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.4),
+
+                            blurRadius: 10,
+                          ),
+                        ],
                       ),
 
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(22),
 
                         child: Image.memory(
                           historialLocal[index],
+
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -408,7 +509,7 @@ class _InicioState extends State<Inicio> {
               ),
             ),
 
-            const SizedBox(height: 40),
+            const SizedBox(height: 50),
           ],
         ),
       ),
@@ -417,13 +518,17 @@ class _InicioState extends State<Inicio> {
 
   Widget botonFit(String texto, Color color, VoidCallback accion) {
     return Padding(
-      padding: const EdgeInsets.only(right: 10),
+      padding: const EdgeInsets.only(right: 12),
 
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
 
-          padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
+          elevation: 10,
+
+          shadowColor: color.withOpacity(0.5),
+
+          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
 
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
